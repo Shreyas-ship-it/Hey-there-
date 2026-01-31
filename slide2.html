@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 3 - Call Me</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#fff3e0;overflow:hidden;}
+
+.card{width:90%;max-width:400px;background:white;padding:25px;border-radius:15px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);opacity:0;transform:scale(0.8);animation:scaleIn 0.8s forwards;will-change: transform, opacity; transform: translateZ(0);}
+@keyframes scaleIn{to{opacity:1; transform:scale(1);}}
+@keyframes scaleOut{to{opacity:0; transform:scale(0.5);}}
+
+.profile-img{width:100%;border-radius:10px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+p{color:#636e72;font-size:16px;line-height:1.5;margin-bottom:15px;}
+
+.button{padding:12px 25px;background:#d63031;color:white;border-radius:25px;font-weight:bold;text-decoration:none;display:inline-block;animation:pulse 2s infinite;transition:0.3s;margin:5px;box-shadow:0 0 10px rgba(214,48,49,0.6);}
+.button:hover{background:#ff7675; transform:scale(1.05);}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="bg_music.mp3" loop autoplay></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+
+<div class="card" id="card">
+  <img src="photo.jpeg" alt="Heartfelt Message" class="profile-img">
+  <p>I value you more than anything. Can we talk?</p>
+  <div>
+    <a href="slide1.html" class="button" onclick="goBack(event)">Back</a>
+    <a href="tel:+918484816701" class="button" onclick="goCall(event)">Muzhe abhi phone krne ke liye ye dabaiye 🥰</a>
+  </div>
+</div>
+
+<script>
+function goBack(e){
+  e.preventDefault();
+  document.getElementById('clickSound').play();
+  const card=document.getElementById('card');
+  card.style.animation='scaleOut 0.5s forwards';
+  setTimeout(()=>{ window.location.href=e.target.href; },500);
+}
+function goCall(e){
+  e.preventDefault();
+  document.getElementById('clickSound').play();
+  const card=document.getElementById('card');
+  card.style.animation='scaleOut 0.5s forwards';
+  setTimeout(()=>{ window.location.href='tel:+918484816701'; },500);
+}
+</script>
+
+</body>
+</html>

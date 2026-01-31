@@ -1,0 +1,73 @@
+<!-- slide2.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Apology</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;justify-content:center;align-items:center;background:#fce4ec;overflow:hidden;}
+
+.card{width:90%;max-width:400px;background:white;padding:25px;border-radius:15px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.2);opacity:0;transform:translateX(100px);animation:slideInRight 0.8s forwards;will-change: transform, opacity; transform: translateZ(0);}
+@keyframes slideInRight{ to{opacity:1; transform:translateX(0);} }
+@keyframes slideOutRight{ to{opacity:0; transform:translateX(100px);} }
+@keyframes slideOutLeft{ to{opacity:0; transform:translateX(-100px);} }
+
+h1{color:#d63031; font-size:22px;margin-bottom:10px;}
+p{color:#636e72;font-size:16px;line-height:1.5;margin-bottom:15px;}
+audio{width:100%;margin-bottom:15px;border-radius:10px;}
+
+.button{padding:12px 25px;background:#d63031;color:white;border-radius:25px;font-weight:bold;text-decoration:none;display:inline-block;transition:0.3s;margin:5px;}
+.button:hover{background:#ff7675; transform:scale(1.05);}
+
+.particle{position:absolute;width:6px;height:6px;background:#fab1a0;border-radius:50%;pointer-events:none;animation:particleAnim 2s linear forwards;}
+@keyframes particleAnim{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-80px) scale(0.3);}}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="ambient_music.mp3" loop autoplay></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+
+<div class="card" id="card">
+  <h1>I'm Truly Sorry</h1>
+  <p>I know, I"ve done so many mistakes but all I wanna say you is I"m sincerely sorry for making you unhappy.<br> Please listen to this, it"s a song for you. <br> Joru bhul chukk maaf krna.</p>
+  <audio controls>
+    <source src="khwab.mp3" type="audio/mpeg">
+  </audio>
+  <div>
+    <a href="index.html" class="button" onclick="goBack(event)">Piche na jana</a>
+    <a href="slide2.html" class="button" onclick="goNext(event)">Aur thoda aage please 🥺 </a>
+  </div>
+</div>
+
+<script>
+function createParticle(){
+  const particle=document.createElement('div');
+  particle.className='particle';
+  particle.style.left=Math.random()*window.innerWidth+'px';
+  particle.style.top=window.innerHeight+'px';
+  document.body.appendChild(particle);
+  setTimeout(()=>particle.remove(),2000);
+}
+setInterval(createParticle,400);
+
+function goNext(e){
+  e.preventDefault();
+  document.getElementById('clickSound').play();
+  const card=document.getElementById('card');
+  card.style.animation='slideOutRight 0.5s forwards';
+  setTimeout(()=>{ window.location.href=e.target.href; },500);
+}
+function goBack(e){
+  e.preventDefault();
+  document.getElementById('clickSound').play();
+  const card=document.getElementById('card');
+  card.style.animation='slideOutLeft 0.5s forwards';
+  setTimeout(()=>{ window.location.href=e.target.href; },500);
+}
+</script>
+
+</body>
+</html>
